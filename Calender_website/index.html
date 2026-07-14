@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semester Activity Calendar – COMSATS Sahiwal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-left">
+    <img src="images/comsats.png" alt="COMSATS" class="h-logo"/>
+    <div class="h-uni-text">
+      <strong>COMSATS UNIVERSITY<br>ISLAMABAD,</strong><br>
+      <span class="h-campus">Sahiwal Campus</span>
+    </div>
+  </div>
+  <h1 class="h-title">SEMESTER ACTIVITY CALENDER</h1>
+  <div class="header-right">
+    <button class="btn-auth" id="authActionBtn">Login</button>
+    <button class="btn-admin" id="createPresidentBtn" style="display:none">Create President</button>
+    <img src="images/incharge.png" alt="In-charge Student Affairs" class="h-logo-right" onerror="this.style.opacity='0.4'"/>
+  </div>
+</header>
+
+<!-- ===== OUTER WRAPPER ===== -->
+<div class="outer-wrap">
+
+  <!-- ===== LEFT PANEL (sidebar inside card) ===== -->
+  <aside class="left-panel">
+
+    <!-- Society strip row (hidden - only for reference) -->
+    <div class="society-strip" style="display:none"></div>
+
+    <!-- Sidebar card -->
+    <div class="sidebar-card">
+
+      <p class="sidebar-label">EXPLORE</p>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item nav-all-events active" id="navAllEvents">
+          <i class="fa-solid fa-layer-group"></i><span>All Events</span>
+        </a>
+        <a href="#" class="nav-item" data-view="overview">
+          <i class="fa-solid fa-house"></i><span>Overview</span>
+        </a>
+        <a href="#" class="nav-item" data-view="calendar">
+          <i class="fa-regular fa-calendar"></i><span>Calendar</span>
+        </a>
+        <a href="#" class="nav-item" data-view="bymonth">
+          <i class="fa-solid fa-table-cells-large"></i><span>By Month</span>
+        </a>
+        <a href="#" class="nav-item" data-view="bysociety">
+          <i class="fa-solid fa-users"></i><span>By Society</span>
+        </a>
+        <a href="#" class="nav-item" data-view="competitions">
+          <i class="fa-solid fa-trophy"></i><span>Competitions</span>
+        </a>
+        <a href="#" class="nav-item" data-view="workshops">
+          <i class="fa-solid fa-book-open"></i><span>Workshops</span>
+        </a>
+        <a href="#" class="nav-item" data-view="cultural">
+          <i class="fa-solid fa-masks-theater"></i><span>Cultural</span>
+        </a>
+        <a href="#" class="nav-item" data-view="sports">
+          <i class="fa-solid fa-person-running"></i><span>Sports</span>
+        </a>
+        <a href="#" class="nav-item" data-view="literary">
+          <i class="fa-solid fa-feather"></i><span>Literary</span>
+        </a>
+      </nav>
+
+      <!-- Mini Calendar -->
+      <div class="mini-cal">
+        <div class="mini-cal-nav">
+          <button id="mcPrev"><i class="fa-solid fa-chevron-left"></i></button>
+          <span id="mcTitle"></span>
+          <button id="mcNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="mc-dow">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div class="mc-grid" id="mcGrid"></div>
+      </div>
+
+      <!-- Stay Updated -->
+      <div class="stay-box">
+        <p class="stay-title">Stay Updated</p>
+        <p class="stay-sub">Turn on notifications so you never miss an event!</p>
+        <div class="stay-row">
+          <i class="fa-solid fa-bell stay-bell"></i>
+          <button class="btn-enable" id="notifBtn">Enable</button>
+        </div>
+      </div>
+
+      <!-- illustration removed -->
+
+    </div>
+  </aside>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="right-panel">
+
+    <!-- Society strip — centered, InCharge Affairs added, each filters its own society -->
+    <div class="right-soc-strip" id="rightSocStrip">
+      <div class="rsoc-icon" data-society="CMC Society" title="CMC Society">
+        <img src="images/cmc.png" alt="CMC"/>
+      </div>
+      <div class="rsoc-icon" data-society="CFAS Society" title="CFAS Society">
+        <img src="images/cfas.png" alt="CFAS"/>
+      </div>
+      <div class="rsoc-icon" data-society="Health Society" title="Blood Donor & Health Society">
+        <img src="images/healthsociety.png" alt="Health"/>
+      </div>
+      <div class="rsoc-icon" data-society="CARC Society" title="CARC Society">
+        <img src="images/carc.png" alt="CARC"/>
+      </div>
+      <div class="rsoc-icon" data-society="CDS Society" title="CDS (Dramatic Society)">
+        <img src="images/dramatic.png" alt="Dramatic/CDS"/>
+      </div>
+      <div class="rsoc-icon rsoc-featured" data-society="Incharge Student Affairs" title="Incharge Student Affairs">
+        <img src="images/incharge.png" alt="Incharge Student Affairs"/>
+      </div>
+      <div class="rsoc-icon" data-society="Literary Society" title="COMSATS Literary Society">
+        <img src="images/literary.png" alt="Literary"/>
+      </div>
+      <div class="rsoc-icon" data-society="Media Cell" title="COMSATS Media Cell">
+        <img src="images/ellipse.png" alt="Media Cell"/>
+      </div>
+      <div class="rsoc-icon" data-society="CSDS Society" title="CSDS Society">
+        <img src="images/csds.png" alt="CSDS"/>
+      </div>
+      <div class="rsoc-icon" data-society="Sports Society" title="Sports Society">
+        <img src="images/sports.png" alt="Sports"/>
+      </div>
+    </div>
+
+    <!-- Top bar with Add button -->
+    <div class="topbar">
+      <button class="btn-add" id="openAddEvent">
+        <i class="fa-solid fa-plus"></i> Add Event
+      </button>
+    </div>
+
+    <!-- Views container -->
+    <div class="views-wrap">
+
+      <div id="view-overview" class="view active-view">
+        <div id="timelineContainer"></div>
+      </div>
+
+      <div id="view-calendar" class="view">
+        <div class="full-cal-box">
+          <div class="fc-top">
+            <button id="fcPrev"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 id="fcTitle"></h2>
+            <button id="fcNext"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="fc-weekdays">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div class="fc-grid" id="fcGrid"></div>
+        </div>
+      </div>
+
+      <div id="view-bymonth" class="view">
+        <div id="byMonthContainer"></div>
+      </div>
+
+      <div id="view-bysociety" class="view">
+        <div id="bySocietyContainer"></div>
+      </div>
+
+      <div id="view-competitions" class="view">
+        <div id="competitionsContainer"></div>
+      </div>
+
+      <div id="view-workshops" class="view">
+        <div id="workshopsContainer"></div>
+      </div>
+
+      <div id="view-cultural" class="view">
+        <div id="culturalContainer"></div>
+      </div>
+
+      <div id="view-sports" class="view">
+        <div id="sportsContainer"></div>
+      </div>
+
+      <div id="view-literary" class="view">
+        <div id="literaryContainer"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD / EDIT EVENT MODAL ===== -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="modalTitle">Add New Event</h2>
+      <button class="m-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="eventForm">
+      <div class="f-row">
+        <label>Event Name *</label>
+        <input type="text" id="evName" placeholder="e.g. Script Writing Competition" required/>
+      </div>
+      <div class="f-row">
+        <label>Society *</label>
+        <select id="evSociety" required>
+          <option value="">Select Society</option>
+          <option>CMC Society</option>
+          <option>CFAS Society</option>
+          <option>CARC Society</option>
+          <option>CDS Society</option>
+          <option>Literary Society</option>
+          <option>Health Society</option>
+          <option>Sports Society</option>
+          <option>CSDS Society</option>
+          <option>Media Cell</option>
+          <option>Incharge Student Affairs</option>
+        </select>
+      </div>
+      <div class="f-row f-two">
+        <div>
+          <label>Date *</label>
+          <input type="date" id="evDate" required/>
+        </div>
+        <div>
+          <label>Time</label>
+          <input type="time" id="evTime"/>
+        </div>
+      </div>
+      <div class="f-row f-two">
+        <div>
+          <label>Semester</label>
+          <select id="evSemester">
+            <option value="">Auto-detect</option>
+            <option value="FA 26">FA 26 – Fall 2026</option>
+            <option value="SP 27">SP 27 – Spring 2027</option>
+            <option value="FA 27">FA 27 – Fall 2027</option>
+            <option value="SP 28">SP 28 – Spring 2028</option>
+          </select>
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="evCategory">
+            <option value="General">General</option>
+            <option value="Competition">Competition</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+            <option value="Literary">Literary</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row">
+        <label>Venue</label>
+        <input type="text" id="evVenue" placeholder="e.g. Main Auditorium"/>
+      </div>
+      <div class="f-row">
+        <label>Description</label>
+        <textarea id="evDesc" rows="3" placeholder="Optional notes..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" id="cancelModal">Cancel</button>
+        <button type="submit" class="btn-save">Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal modal-sm">
+    <div class="modal-hdr">
+      <h2 id="detailTitle"></h2>
+      <button class="m-close" id="closeDetail"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn-edit-ev" id="editEventBtn"><i class="fa-solid fa-pen"></i> Edit</button>
+      <button class="btn-del-ev" id="deleteEventBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MOBILE FAB (add event) ===== -->
+<button class="btn-add-fab" id="fabAddEvent" aria-label="Add Event">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+<!-- ===== MOBILE BOTTOM NAV ===== -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#" data-view="overview" class="active">
+    <i class="fa-solid fa-house"></i>Overview
+  </a>
+  <a href="#" data-view="calendar">
+    <i class="fa-regular fa-calendar"></i>Calendar
+  </a>
+  <a href="#" data-view="bymonth">
+    <i class="fa-solid fa-table-cells-large"></i>By Month
+  </a>
+  <a href="#" data-view="bysociety">
+    <i class="fa-solid fa-users"></i>Society
+  </a>
+  <a href="#" data-view="competitions">
+    <i class="fa-solid fa-trophy"></i>More
+  </a>
+</nav>
+
+<!-- ===== PRESIDENT CREATION MODAL ===== -->
+<div class="modal-overlay" id="presidentModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2>Create President Account</h2>
+    </div>
+    <form id="presidentForm">
+      <div class="f-row">
+        <label>Email *</label>
+        <input type="email" id="presEmail" required />
+      </div>
+      <div class="f-row">
+        <label>Password *</label>
+        <input type="password" id="presPassword" required />
+      </div>
+      <div class="f-row">
+        <label>Name</label>
+        <input type="text" id="presName" placeholder="e.g. Society President" />
+      </div>
+      <div class="f-row">
+        <label>Society</label>
+        <select id="presSociety">
+          <option value="">Select Society</option>
+          <option>CMC Society</option>
+          <option>CFAS Society</option>
+          <option>CARC Society</option>
+          <option>CDS Society</option>
+          <option>Literary Society</option>
+          <option>Health Society</option>
+          <option>Sports Society</option>
+          <option>CSDS Society</option>
+          <option>Media Cell</option>
+          <option>Incharge Student Affairs</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" id="cancelPresidentModal">Cancel</button>
+        <button type="submit" class="btn-save">Create Account</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app-firebase.js"></script>
+</body>
+</html>
